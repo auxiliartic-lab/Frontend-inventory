@@ -1,0 +1,38 @@
+# Front + Back con cambios en tiempo real (hot reload)
+# Ejecutar: docker compose up --build
+# Frontend: http://localhost:5173  |  Backend API: http://localhost:8000/api
+
+version: '3.8'
+
+services:
+  frontend:
+    build: .
+    ports:
+      - "5173:5173"
+    volumes:
+      - .:/app
+      - /app/node_modules
+    environment:
+      - VITE_API_URL=http://localhost:8000/api
+    networks:
+      - inventory-network
+    depends_on:
+      - inventory-api
+    stdin_open: true
+    tty: true
+
+  inventory-api:
+    build:
+      context: C:/xampp/htdocs/inventory-api
+      dockerfile: Dockerfile
+    ports:
+      - "8000:8000"
+    volumes:
+      - C:/xampp/htdocs/inventory-api:/app
+      - /app/node_modules
+    networks:
+      - inventory-network
+
+networks:
+  inventory-network:
+    driver: bridge

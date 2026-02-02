@@ -1,0 +1,22 @@
+# Copia este archivo a inventory-api como "Dockerfile" si tu API es Python (Django/FastAPI).
+# Cambios en el código se reflejan en tiempo real (runserver --noreload o uvicorn --reload).
+
+FROM python:3.12-slim
+WORKDIR /app
+
+COPY requirements.txt ./
+RUN pip install --no-cache-dir -r requirements.txt
+
+# El código se monta por volumen en docker-compose
+COPY . .
+
+EXPOSE 8000
+
+# Django: recarga automática
+# CMD ["python", "manage.py", "runserver", "0.0.0.0:8000"]
+
+# FastAPI: recarga automática
+# CMD ["uvicorn", "main:app", "--reload", "--host", "0.0.0.0", "--port", "8000"]
+
+# Descomenta la línea que corresponda a tu proyecto:
+CMD ["python", "manage.py", "runserver", "0.0.0.0:8000"]

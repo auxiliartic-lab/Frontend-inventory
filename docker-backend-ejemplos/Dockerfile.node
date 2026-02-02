@@ -1,0 +1,16 @@
+# Copia este archivo a inventory-api como "Dockerfile" si tu API es Node/Express.
+# Cambios en el código se reflejan en tiempo real (nodemon).
+
+FROM node:20-alpine
+WORKDIR /app
+
+COPY package.json package-lock.json* ./
+RUN npm install
+
+# El código se monta por volumen en docker-compose
+COPY . .
+
+EXPOSE 8000
+
+# Usa nodemon para recarga al guardar (añade "nodemon" y script "dev" en package.json)
+CMD ["npm", "run", "dev"]
